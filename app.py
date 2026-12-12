@@ -313,6 +313,38 @@ def find_exact_term(term, chunks, metadata):
 
     return results
 
+# DOCUMENT VERIFICATION UI
+
+st.divider()
+st.header("🔍 Document Verification & Search")
+
+search_term = st.text_input(
+    "Enter a name, roll number or keyword"
+)
+
+if st.button("Search Documents"):
+    if search_term.strip():
+        results = find_exact_term(
+            search_term,
+            all_chunks,
+            all_metadata
+        )
+
+        if results:
+            st.success("✅ Found in the uploaded documents!")
+
+            for result in results:
+                st.write("📄 File:", result["file"])
+                st.write("📍 Location:", result["location"])
+                st.write("📝 Matching content:")
+                st.write(result["snippet"])
+                st.divider()
+        else:
+            st.error(
+                "❌ Not found in the currently processed documents."
+            )
+    else:
+        st.warning("Please enter a name or keyword.")
 
 #  QUESTION ANSWERING 
 
