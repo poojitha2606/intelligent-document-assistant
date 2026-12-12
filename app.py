@@ -4,6 +4,7 @@ import faiss
 import numpy as np
 import pandas as pd
 import io
+import re
 from PyPDF2 import PdfReader
 from pptx import Presentation
 from docx import Document
