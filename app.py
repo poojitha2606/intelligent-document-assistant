@@ -32,12 +32,12 @@ except Exception:
 #  LOAD MODEL 
 
 @st.cache_resource
-def load_model():
+def load_embedding_model():
     return SentenceTransformer(
         "sentence-transformers/all-MiniLM-L6-v2"
     )
 
-embedding_model = load_model()
+embedding_model = load_embedding_model()
 
 # LOAD SAVED KNOWLEDGE BASE 
 
@@ -254,31 +254,21 @@ if st.sidebar.button("Process Documents"):
 
 
 #  BUILD SEARCH INDEX 
+all_chunks = st.session_state.get("upload_chunks", [])
+all_metadata = st.session_state.get("upload_metadata", [])
 
-all_chunks = list(base_chunks)
-all_metadata = list(base_metadata)
+if all_chunks:
+    combined_index = faiss.IndexFlatL2(base_index.d)
 
-if "upload_chunks" in st.session_state:
+    embeddings = embedding_model.encode(
+        all_chunks,
+        convert_to_numpy=True,
+        show_progress_bar=False
+    ).astype("float32")
 
-    all_chunks.extend(st.session_state.upload_chunks)
-    all_metadata.extend(st.session_state.upload_metadata)
-
-    combined_index = faiss.IndexFlatL2(
-        base_index.d
-    )
-
-    combined_index.add(
-        np.asarray(
-            embedding_model.encode(
-                all_chunks,
-                convert_to_numpy=True,
-                show_progress_bar=False
-            )
-        ).astype("float32")
-    )
-
+    combined_index.add(embeddings)
 else:
-    combined_index = base_index
+    combined_index = faiss.IndexFlatL2(base_index.d)
 
 # DOCUMENT VERIFICATION & SEARCH
 
