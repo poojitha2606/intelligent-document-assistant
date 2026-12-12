@@ -2,7 +2,7 @@
 AI-Based Intelligent Document Assistant using RAG and Gemini API
 
 
-# Live Demo
+# 🚀 Live Demo
 
 Try the application here:
 
@@ -12,7 +12,7 @@ Try the application here:
 
 [View Source Code](https://github.com/poojitha2606/intelligent-document-assistant)
 
-# Features
+#✨ Features
 
 - Upload multiple documents (PDF, PPTX, DOCX, XLSX, XLS, CSV).
 - Ask questions about uploaded documents.
