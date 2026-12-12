@@ -1,0 +1,11 @@
+streamlit
+google-genai
+sentence-transformers
+faiss-cpu
+numpy
+PyPDF2
+python-pptx
+python-docx
+openpyxl
+xlrd
+pandas
