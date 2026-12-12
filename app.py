@@ -280,6 +280,39 @@ if "upload_chunks" in st.session_state:
 else:
     combined_index = base_index
 
+# DOCUMENT VERIFICATION & SEARCH
+
+def find_exact_term(term, chunks, metadata):
+    results = []
+    seen = set()
+
+    term = term.strip()
+
+    if not term:
+        return results
+
+    pattern = re.compile(
+        r"(?<!\w)" + re.escape(term) + r"(?!\w)",
+        re.IGNORECASE
+    )
+
+    for chunk, meta in zip(chunks, metadata):
+        if pattern.search(chunk):
+            key = (
+                meta.get("source_file", "Unknown file"),
+                meta.get("location", "Unknown page")
+            )
+
+            if key not in seen:
+                seen.add(key)
+                results.append({
+                    "file": key[0],
+                    "location": key[1],
+                    "snippet": chunk[:250]
+                })
+
+    return results
+
 
 #  QUESTION ANSWERING 
 
