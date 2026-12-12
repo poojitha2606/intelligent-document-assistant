@@ -199,44 +199,33 @@ uploaded_files = st.sidebar.file_uploader(
 )
 
 if st.sidebar.button("Process Documents"):
-
     if uploaded_files:
-
         with st.spinner("Processing documents..."):
-
             new_chunks = []
             new_metadata = []
-
             for uploaded_file in uploaded_files:
-
                 sections = extract_document(uploaded_file)
-
+                st.write("Extracted:", uploaded_file.name, len(sections))
                 for section in sections:
-
                     pieces = split_text(section["text"])
-
                     for piece in pieces:
-
                         new_chunks.append(piece)
-
                         new_metadata.append({
                             "source_file": section["source_file"],
                             "file_type": section["file_type"],
                             "location": section["location"]
                         })
-
             if new_chunks:
-
                 new_embeddings = embedding_model.encode(
                     new_chunks,
                     convert_to_numpy=True,
                     show_progress_bar=False
-                )
+                 )
 
                 new_embeddings = np.asarray(
                     new_embeddings
                 ).astype("float32")
-
+                st.write("Embeddings completed:", len(new_embeddings))
                 st.session_state.upload_chunks = new_chunks
                 st.session_state.upload_metadata = new_metadata
                 st.session_state.upload_embeddings = new_embeddings
